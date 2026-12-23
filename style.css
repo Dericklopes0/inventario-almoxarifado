@@ -1,0 +1,17 @@
+:root{--v:#00995d;--e:#0b4f36;--c:#eef1f0}*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;background:#fff;color:#17241f}
+header{background:var(--e);color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center}header h1{font-size:19px;margin:0}
+#logo{width:220px;height:72px;padding:6px;border-radius:6px;flex:none;border:1px dashed #9cc;display:grid;place-items:center;font-size:12px;cursor:pointer;background:#fff;color:#555}#logo img{width:100%;height:100%;object-fit:contain;min-height:0}#logo:has(img){border:0}#logo img+*{margin:0}
+#logo{overflow:hidden;grid-template:100%/100%}#voltar{display:none}.consulta .ini,.consulta #voltar~*.x{display:none}.consulta #voltar{display:inline-block;margin-bottom:8px}
+@media(max-width:500px){header{flex-direction:column;text-align:center}#logo{width:180px;height:60px}}
+main{flex:1;min-width:0;padding:16px}button,.b{background:var(--v);color:#fff;border:0;border-radius:6px;padding:11px 14px;font:inherit;cursor:pointer}
+button.s{background:var(--c);color:var(--e)}input,select{font:inherit;padding:10px;border:1px solid #c8d0cd;border-radius:6px;max-width:100%}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.st{display:flex;flex-wrap:wrap;gap:8px}.st div{background:var(--c);padding:8px 14px;border-left:4px solid var(--v)}.st b{display:block;font-size:24px}
+progress{width:100%;accent-color:var(--v)}table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid #dde3e0;text-align:left}th{background:var(--c)}td input{width:110px}
+.falta{color:#b3261e}.sobra{color:#9a6700}.ok{color:var(--v)}.ruim{background:#fff4d6}
+@media(max-width:700px){thead{display:none}tr{display:block;border:1px solid #dde3e0;border-radius:8px;margin-bottom:10px;padding:6px}td{display:flex;justify-content:space-between;gap:10px;border:0;align-items:center}td:before{content:attr(data-l);color:#667}td input{width:60%}}
+@media print{.np,header #logo:not(:has(img)){display:none}header{color:#000;background:#fff}td input{border:0}}
+
+#sv{position:sticky;bottom:10px;margin-top:10px}[hidden]{display:none!important}.app{display:flex;min-height:100vh}nav{width:200px;flex:none;background:var(--c);padding:10px;display:flex;flex-direction:column;gap:4px}
+nav button{background:none;color:var(--e);text-align:left}nav button.on{background:var(--v);color:#fff}#q{flex:1}
+#nf{display:grid;gap:10px;max-width:420px}#nf label{display:grid;gap:4px}
+@media(max-width:700px){.app{display:block}nav{width:auto;flex-direction:row;overflow-x:auto;position:sticky;top:0}nav button{white-space:nowrap}}

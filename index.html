@@ -1,0 +1,21 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventário do Almoxarifado</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<link rel="stylesheet" href="style.css"></head><body>
+<header><label id="logo">Inserir logo<input type="file" accept="image/*" hidden id="fl"></label><div><small>UNIMED JOÃO PESSOA</small><h1>Inventário do Almoxarifado</h1></div></header>
+<div class="app">
+<nav class="np"><button data-t="inicio">Início</button><button data-t="importar">Importar PDF</button><button data-t="inv">Inventário</button><button data-t="div">Divergências</button><button data-t="novo">Novo produto</button><button data-t="rel">Relatórios</button></nav>
+<main>
+<h2 id="tit"></h2><p id="msg" role="status"></p>
+<section data-s="inicio"><div class="st" id="st"></div><progress id="pg" max="100" value="0"></progress><div id="pc"></div></section>
+<section data-s="importar"><p>Selecione o PDF, confira os dados e confirme para salvar. Contagens já feitas são mantidas.</p><label class="b">Selecionar PDF<input type="file" accept=".pdf" hidden id="fp"></label><div id="prev"></div></section>
+<section data-s="inv" class="bar np"><button id="contar">Iniciar / continuar contagem</button><button id="cons" class="s">Consultar produtos</button></section>
+<section data-s="novo"><form id="nf"><label>Código<input id="nc" inputmode="numeric" required></label><label>Nome<input id="nn" required></label><label>Unidade<input id="nu" list="us" required></label><label>Quantidade no sistema<input id="ns" inputmode="decimal" required></label><button>Cadastrar produto</button></form><datalist id="us"><option value="UNIDADE"><option value="CAIXA"><option value="ROLO"><option value="BLOCO"><option value="CENTO"><option value="MILHERO"><option value="PACOTE"><option value="RESMA"><option value="SACO"><option value="PARES"></datalist></section>
+<section data-s="rel" class="bar np"><button id="xl">Excel</button><button id="csv">CSV</button><button id="pr">PDF / imprimir</button></section>
+<section data-s="inv div rel" id="lista"><div class="bar np"><input id="q" type="search" placeholder="Buscar por código ou nome"><select id="f"><option value="">Todos</option><option value="pend">Pendentes</option><option value="conf">Conferidos</option><option value="div">Divergências</option><option value="falta">Faltas</option><option value="sobra">Sobras</option></select></div>
+<table><thead><tr><th>Código<th>Produto<th>Unidade<th>Sistema<th>Físico<th>Diferença<th>Situação<th class="np"></tr></thead><tbody id="tb"></tbody></table><button id="sv" class="np">Salvar contagem</button></section>
+</main></div>
+<script src="app.js"></script></body></html>
